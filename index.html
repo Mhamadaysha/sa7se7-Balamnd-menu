@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sa7se7 Balamand - Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+.restaurant-image {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    position: relative;
+}
+
+.restaurant-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.restaurant-image::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.3));
+}
+        .header {
+            background: linear-gradient(135deg, #ec1c24 0%, #c4161d 100%);
+            color: white;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd700, #ffed4e, #ffd700);
+            z-index: 1;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .logo-container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header-text p {
+            font-size: 1.3em;
+            margin: 5px 0;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .header-text p:first-child {
+            font-size: 2em;
+            margin-bottom: 8px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .header-text p:first-child::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: rgba(255,255,255,0.7);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .admin-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #dc143c 0%, #b01030 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(220,20,60,0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .admin-btn:hover {
+            background: linear-gradient(135deg, #b01030 0%, #8a0c24 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(220,20,60,0.5);
+        }
+
+        .menu-section {
+            background: white;
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 4px solid #dc143c;
+        }
+
+        .menu-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .menu-section h2 {
+            color: #dc143c;
+            border-bottom: 3px solid #dc143c;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-section h2::before {
+            content: "•";
+            margin-right: 10px;
+            font-size: 1.5em;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s ease;
+        }
+
+        .menu-item:hover {
+            background-color: #f9f9f9;
+            border-radius: 6px;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-info h3 {
+            font-size: 1.25em;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .item-info p {
+            color: #666;
+            font-size: 0.95em;
+            max-width: 500px;
+        }
+
+        .item-price {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #dc143c;
+            background: #fff5f5;
+            padding: 8px 15px;
+            border-radius: 6px;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-content h2 {
+            color: #dc143c;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s ease;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #dc143c;
+            box-shadow: 0 0 0 3px rgba(220, 20, 60, 0.1);
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #dc143c 0%, #b01030 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #b01030 0%, #8a0c24 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #666 0%, #555 100%);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #555 0%, #444 100%);
+        }
+
+        .admin-panel {
+            display: none;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .admin-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f9f9f9;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+        }
+
+        .admin-item:hover {
+            background: #f0f0f0;
+        }
+
+        .admin-actions button {
+            margin-left: 10px;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+        }
+.footer {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-section {
+            margin-bottom: 20px;
+        }
+
+        .footer-section h3 {
+            color: #ec1c24;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #ec1c24;
+        }
+
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-section ul li a:hover {
+            color: #ec1c24;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ccc;
+        }
+
+        .contact-item i {
+            color: #ec1c24;
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #333;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #ec1c24;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            padding: 20px;
+            border-top: 1px solid #444;
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .footer-bottom p {
+            margin: 5px 0;
+        }
+        .edit-btn:hover {
+            background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+            transform: translateY(-1px);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            transform: translateY(-1px);
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: slideUp 0.4s ease;
+        }
+
+        .login-form h2 {
+            color: #dc143c;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .error {
+            color: #f44336;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+            padding: 8px;
+            background: #ffebee;
+            border-radius: 4px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .logo-container {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .header-text {
+                text-align: center;
+            }
+            
+            .header-text p:first-child::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .header-text p {
+                font-size: 1.1em;
+            }
+            
+            .header-text p:first-child {
+                font-size: 1.6em;
+            }
+            
+            .menu-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .item-price {
+                margin-top: 10px;
+                align-self: flex-end;
+            }
+            
+            .admin-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .admin-actions {
+                margin-top: 10px;
+                align-self: flex-end;
+            }
+            
+            .modal-content {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="sa7se7.jpg" alt="Sa7se7 Logo" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iNTAiIGZpbGw9IiNFRjFDMUMiLz4KPHRleHQgeD0iNTAiIHk9IjU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iYm9sZCI+U2E3c2U3PC90ZXh0Pgo8L3N2Zz4K'">
+            </div>
+            <div class="header-text">
+                <p>Resto Cafe</p>
+                <p>Balamand branch</p>
+            </div>
+        </div>
+    </div>
+    
+<!-- Restaurant Image Section -->
+<div class="restaurant-image">
+    <img src="rest.jpg" alt="Sa7se7 Balamand Restaurant" 
+         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI0MDAiIHZpZXdCb3g9IjAgMCAxMjAwIDQwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRjBGMEYwIi8+Cjx0ZXh0IHg9IjYwMCIgeT0iMjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjODA4MDgwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSJib2xkIj5SZXN0YXVyYW50IEltYWdlPC90ZXh0Pgo8dGV4dCB4PSI2MDAiIHk9IjIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iODA4MDgwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiPlNhN3NlNyBCYWxhbWFuZDwvdGV4dD4KPC9zdmc+Cg=='">
+</div>
+    <div id="menuView" class="container">
+        <div id="menuContainer"></div>
+    </div>
+
+    <div id="adminView" class="admin-panel">
+        <div class="container">
+            <div class="admin-header">
+                <h2>Admin Panel</h2>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+            <button class="btn" onclick="showAddModal()">Add New Item</button>
+            <div id="adminItemsList"></div>
+        </div>
+    </div>
+ <footer class="footer">
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Mohamad Aisha . All rights reserved.</p>
+            <p>Designed with ❤️ for food lovers</p>
+        </div>
+    </footer>
+    <div id="loginModal" class="modal">
+        <div class="login-form">
+            <h2>Admin Login</h2>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+            <button class="btn" onclick="login()" style="width: 100%;">Login</button>
+            <div id="loginError" class="error"></div>
+        </div>
+    </div>
+
+    <div id="itemModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Add New Item</h2>
+            <form id="itemForm" onsubmit="return saveItem(event)">
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="itemCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Coffee">Coffee</option>
+                        <option value="Hot Beverages">Hot Beverages</option>
+                        <option value="Cold Beverages">Cold Beverages</option>
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Sandwiches">Sandwiches</option>
+                        <option value="Salads">Salads</option>
+                        <option value="Main Courses">Main Courses</option>
+                        <option value="Desserts">Desserts</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" id="itemName" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="itemDescription"></textarea>
+                </div>
+                <div class="form-group">5
+                    <label>Price (LBP)</label>
+                    <input type="text" id="itemPrice" required>
+                </div>
+                <button type="submit" class="btn">Save</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <button class="admin-btn" onclick="showLogin()">Admin</button>
+
+    <script>
+        let menuItems = [
+            {id: 1, category: 'Coffee', name: 'Espresso', description: 'Strong and rich Italian coffee', price: '15,000'},
+            {id: 2, category: 'Coffee', name: 'Cappuccino', description: 'Espresso with steamed milk and foam', price: '20,000'},
+            {id: 3, category: 'Coffee', name: 'Latte', description: 'Smooth espresso with steamed milk', price: '22,000'},
+            {id: 4, category: 'Hot Beverages', name: 'Hot Chocolate', description: 'Rich and creamy hot chocolate', price: '18,000'},
+            {id: 5, category: 'Cold Beverages', name: 'Fresh Orange Juice', description: 'Freshly squeezed orange juice', price: '25,000'},
+            {id: 6, category: 'Breakfast', name: 'Manoushe Zaatar', description: 'Traditional Lebanese thyme flatbread', price: '12,000'},
+            {id: 7, category: 'Sandwiches', name: 'Chicken Sandwich', description: 'Grilled chicken with garlic sauce', price: '35,000'},
+            {id: 8, category: 'Salads', name: 'Fattoush', description: 'Traditional Lebanese salad with crispy bread', price: '28,000'},
+            {id: 9, category: 'Main Courses', name: 'Grilled Chicken Plate', description: 'Served with rice and vegetables', price: '55,000'},
+            {id: 10, category: 'Desserts', name: 'Baklava', description: 'Sweet pastry with nuts and honey', price: '15,000'}
+        ];
+
+        let isLoggedIn = false;
+        let editingId = null;
+        const ADMIN_USER = 'admin';
+        const ADMIN_PASS = 'admin123';
+
+        function renderMenu() {
+            const container = document.getElementById('menuContainer');
+            const categories = [...new Set(menuItems.map(item => item.category))];
+            
+            container.innerHTML = '';
+            categories.forEach(cat => {
+                const items = menuItems.filter(item => item.category === cat);
+                if (items.length > 0) {
+                    const section = document.createElement('div');
+                    section.className = 'menu-section';
+                    section.innerHTML = `
+                        <h2>${cat}</h2>
+                        ${items.map(item => `
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h3>${item.name}</h3>
+                                    ${item.description ? `<p>${item.description}</p>` : ''}
+                                </div>
+                                <div class="item-price">${item.price} LBP</div>
+                            </div>
+                        `).join('')}
+                    `;
+                    container.appendChild(section);
+                }
+            });
+        }
+
+        function renderAdminItems() {
+            const container = document.getElementById('adminItemsList');
+            const categories = [...new Set(menuItems.map(item => item.category))];
+            
+            container.innerHTML = '';
+            categories.forEach(cat => {
+                const items = menuItems.filter(item => item.category === cat);
+                if (items.length > 0) {
+                    const section = document.createElement('div');
+                    section.className = 'menu-section';
+                    section.innerHTML = `
+                        <h2>${cat}</h2>
+                        ${items.map(item => `
+                            <div class="admin-item">
+                                <div class="item-info">
+                                    <h3>${item.name}</h3>
+                                    ${item.description ? `<p>${item.description}</p>` : ''}
+                                    <strong>${item.price} LBP</strong>
+                                </div>
+                                <div class="admin-actions">
+                                    <button class="edit-btn" onclick="editItem(${item.id})">Edit</button>
+                                    <button class="delete-btn" onclick="deleteItem(${item.id})">Delete</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    `;
+                    container.appendChild(section);
+                }
+            });
+        }
+
+        function showLogin() {
+            if (isLoggedIn) {
+                document.getElementById('menuView').style.display = 'none';
+                document.getElementById('adminView').style.display = 'block';
+                renderAdminItems();
+            } else {
+                document.getElementById('loginModal').style.display = 'block';
+            }
+        }
+
+        function login() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const error = document.getElementById('loginError');
+
+            if (user === ADMIN_USER && pass === ADMIN_PASS) {
+                isLoggedIn = true;
+                document.getElementById('loginModal').style.display = 'none';
+                document.getElementById('menuView').style.display = 'none';
+                document.getElementById('adminView').style.display = 'block';
+                renderAdminItems();
+                error.textContent = '';
+            } else {
+                error.textContent = 'Invalid username or password';
+            }
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            document.getElementById('adminView').style.display = 'none';
+            document.getElementById('menuView').style.display = 'block';
+        }
+
+        function showAddModal() {
+            editingId = null;
+            document.getElementById('modalTitle').textContent = 'Add New Item';
+            document.getElementById('itemForm').reset();
+            document.getElementById('itemModal').style.display = 'block';
+        }
+
+        function editItem(id) {
+            const item = menuItems.find(i => i.id === id);
+            if (item) {
+                editingId = id;
+                document.getElementById('modalTitle').textContent = 'Edit Item';
+                document.getElementById('itemCategory').value = item.category;
+                document.getElementById('itemName').value = item.name;
+                document.getElementById('itemDescription').value = item.description || '';
+                document.getElementById('itemPrice').value = item.price;
+                document.getElementById('itemModal').style.display = 'block';
+            }
+        }
+
+        function deleteItem(id) {
+            if (confirm('Are you sure you want to delete this item?')) {
+                menuItems = menuItems.filter(item => item.id !== id);
+                renderAdminItems();
+                renderMenu();
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('itemModal').style.display = 'none';
+            editingId = null;
+        }
+
+        function saveItem(e) {
+            e.preventDefault();
+            
+            const itemData = {
+                category: document.getElementById('itemCategory').value,
+                name: document.getElementById('itemName').value,
+                description: document.getElementById('itemDescription').value,
+                price: document.getElementById('itemPrice').value
+            };
+
+            if (editingId) {
+                const index = menuItems.findIndex(item => item.id === editingId);
+                menuItems[index] = { ...menuItems[index], ...itemData };
+            } else {
+                const newId = Math.max(...menuItems.map(i => i.id), 0) + 1;
+                menuItems.push({ id: newId, ...itemData });
+            }
+
+            renderAdminItems();
+            renderMenu();
+            closeModal();
+            return false;
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Add keyboard event listener for ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+                document.getElementById('loginModal').style.display = 'none';
+            }
+        });
+
+        renderMenu();
+    </script>
+</body>
+</html>
