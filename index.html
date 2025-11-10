@@ -17,29 +17,31 @@
             color: #333;
             line-height: 1.6;
         }
-.restaurant-image {
-    width: 100%;
-    height: 400px;
-    overflow: hidden;
-    position: relative;
-}
+        
+        .restaurant-image {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
 
-.restaurant-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
+        .restaurant-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
 
-.restaurant-image::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 60px;
-    background: linear-gradient(transparent, rgba(0,0,0,0.3));
-}
+        .restaurant-image::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.3));
+        }
+        
         .header {
             background: linear-gradient(135deg, #ec1c24 0%, #c4161d 100%);
             color: white;
@@ -177,12 +179,51 @@
             font-size: 1.8em;
             display: flex;
             align-items: center;
+            justify-content: space-between;
         }
 
-        .menu-section h2::before {
+        .menu-section h2 .category-title {
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-section h2 .category-title::before {
             content: "•";
             margin-right: 10px;
             font-size: 1.5em;
+        }
+
+        .category-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .category-actions button {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .edit-category-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+        }
+
+        .edit-category-btn:hover {
+            background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+        }
+
+        .delete-category-btn {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: white;
+        }
+
+        .delete-category-btn:hover {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
         }
 
         .menu-item {
@@ -365,6 +406,12 @@
             border-bottom: 2px solid #f0f0f0;
         }
 
+        .admin-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
         .admin-item {
             display: flex;
             justify-content: space-between;
@@ -395,7 +442,23 @@
             background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
             color: white;
         }
-.footer {
+
+        .edit-btn:hover {
+            background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+            transform: translateY(-1px);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            transform: translateY(-1px);
+        }
+
+        .footer {
             background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
             color: white;
             padding: 40px 0 20px;
@@ -516,20 +579,6 @@
         .footer-bottom p {
             margin: 5px 0;
         }
-        .edit-btn:hover {
-            background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
-            transform: translateY(-1px);
-        }
-
-        .delete-btn {
-            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
-            color: white;
-        }
-
-        .delete-btn:hover {
-            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
-            transform: translateY(-1px);
-        }
 
         .login-form {
             max-width: 400px;
@@ -617,6 +666,16 @@
                 margin: 20px;
                 padding: 20px;
             }
+            
+            .menu-section h2 {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .category-actions {
+                align-self: flex-end;
+            }
         }
     </style>
 </head>
@@ -633,11 +692,12 @@
         </div>
     </div>
     
-<!-- Restaurant Image Section -->
-<div class="restaurant-image">
-    <img src="rest.jpg" alt="Sa7se7 Balamand Restaurant" 
-         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI0MDAiIHZpZXdCb3g9IjAgMCAxMjAwIDQwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRjBGMEYwIi8+Cjx0ZXh0IHg9IjYwMCIgeT0iMjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjODA4MDgwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSJib2xkIj5SZXN0YXVyYW50IEltYWdlPC90ZXh0Pgo8dGV4dCB4PSI2MDAiIHk9IjIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iODA4MDgwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiPlNhN3NlNyBCYWxhbWFuZDwvdGV4dD4KPC9zdmc+Cg=='">
-</div>
+    <!-- Restaurant Image Section -->
+    <div class="restaurant-image">
+        <img src="rest.jpg" alt="Sa7se7 Balamand Restaurant" 
+             onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI0MDAiIHZpZXdCb3g9IjAgMCAxMjAwIDQwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRjBGMEYwIi8+Cjx0ZXh0IHg9IjYwMCIgeT0iMjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjODA4MDgwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSJib2xkIj5SZXN0YXVyYW50IEltYWdlPC90ZXh0Pgo8dGV4dCB4PSI2MDAiIHk9IjIzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iODA4MDgwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiPlNhN3NlNyBCYWxhbWFuZDwvdGV4dD4KPC9zdmc+Cg=='">
+    </div>
+    
     <div id="menuView" class="container">
         <div id="menuContainer"></div>
     </div>
@@ -648,17 +708,23 @@
                 <h2>Admin Panel</h2>
                 <button class="btn" onclick="logout()">Logout</button>
             </div>
-            <button class="btn" onclick="showAddModal()">Add New Item</button>
+            
+            <div class="admin-actions">
+                <button class="btn" onclick="showAddModal()">Add New Item</button>
+                <button class="btn" onclick="showAddCategoryModal()">Add New Category</button>
+            </div>
+            
             <div id="adminItemsList"></div>
         </div>
     </div>
- <footer class="footer">
-        
+    
+    <footer class="footer">
         <div class="footer-bottom">
             <p>&copy; 2025 Mohamad Aisha . All rights reserved.</p>
             <p>Designed with ❤️ for food lovers</p>
         </div>
     </footer>
+    
     <div id="loginModal" class="modal">
         <div class="login-form">
             <h2>Admin Login</h2>
@@ -684,14 +750,6 @@
                     <label>Category</label>
                     <select id="itemCategory" required>
                         <option value="">Select Category</option>
-                        <option value="Coffee">Coffee</option>
-                        <option value="Hot Beverages">Hot Beverages</option>
-                        <option value="Cold Beverages">Cold Beverages</option>
-                        <option value="Breakfast">Breakfast</option>
-                        <option value="Sandwiches">Sandwiches</option>
-                        <option value="Salads">Salads</option>
-                        <option value="Main Courses">Main Courses</option>
-                        <option value="Desserts">Desserts</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -702,7 +760,7 @@
                     <label>Description</label>
                     <textarea id="itemDescription"></textarea>
                 </div>
-                <div class="form-group">5
+                <div class="form-group">
                     <label>Price (LBP)</label>
                     <input type="text" id="itemPrice" required>
                 </div>
@@ -712,9 +770,30 @@
         </div>
     </div>
 
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCategoryModal()">&times;</span>
+            <h2 id="categoryModalTitle">Add New Category</h2>
+            <form id="categoryForm" onsubmit="return saveCategory(event)">
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <input type="text" id="categoryName" required>
+                </div>
+                <button type="submit" class="btn">Save</button>
+                <button type="button" class="btn btn-secondary" onclick="closeCategoryModal()">Cancel</button>
+            </form>
+        </div>
+    </div>
+
     <button class="admin-btn" onclick="showLogin()">Admin</button>
 
     <script>
+        // Initialize categories and menu items
+        let categories = [
+            'Coffee', 'Hot Beverages', 'Cold Beverages', 
+            'Breakfast', 'Sandwiches', 'Salads', 'Main Courses', 'Desserts'
+        ];
+        
         let menuItems = [
             {id: 1, category: 'Coffee', name: 'Espresso', description: 'Strong and rich Italian coffee', price: '15,000'},
             {id: 2, category: 'Coffee', name: 'Cappuccino', description: 'Espresso with steamed milk and foam', price: '20,000'},
@@ -730,21 +809,36 @@
 
         let isLoggedIn = false;
         let editingId = null;
+        let editingCategory = null;
         const ADMIN_USER = 'admin';
         const ADMIN_PASS = 'admin123';
 
+        // Populate category dropdown
+        function populateCategoryDropdown() {
+            const categorySelect = document.getElementById('itemCategory');
+            categorySelect.innerHTML = '<option value="">Select Category</option>';
+            
+            categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                categorySelect.appendChild(option);
+            });
+        }
+
         function renderMenu() {
             const container = document.getElementById('menuContainer');
-            const categories = [...new Set(menuItems.map(item => item.category))];
-            
             container.innerHTML = '';
+            
             categories.forEach(cat => {
                 const items = menuItems.filter(item => item.category === cat);
                 if (items.length > 0) {
                     const section = document.createElement('div');
                     section.className = 'menu-section';
                     section.innerHTML = `
-                        <h2>${cat}</h2>
+                        <h2>
+                            <span class="category-title">${cat}</span>
+                        </h2>
                         ${items.map(item => `
                             <div class="menu-item">
                                 <div class="item-info">
@@ -762,16 +856,21 @@
 
         function renderAdminItems() {
             const container = document.getElementById('adminItemsList');
-            const categories = [...new Set(menuItems.map(item => item.category))];
-            
             container.innerHTML = '';
+            
             categories.forEach(cat => {
                 const items = menuItems.filter(item => item.category === cat);
                 if (items.length > 0) {
                     const section = document.createElement('div');
                     section.className = 'menu-section';
                     section.innerHTML = `
-                        <h2>${cat}</h2>
+                        <h2>
+                            <span class="category-title">${cat}</span>
+                            <div class="category-actions">
+                                <button class="edit-category-btn" onclick="editCategory('${cat}')">Edit</button>
+                                <button class="delete-category-btn" onclick="deleteCategory('${cat}')">Delete</button>
+                            </div>
+                        </h2>
                         ${items.map(item => `
                             <div class="admin-item">
                                 <div class="item-info">
@@ -828,7 +927,15 @@
             editingId = null;
             document.getElementById('modalTitle').textContent = 'Add New Item';
             document.getElementById('itemForm').reset();
+            populateCategoryDropdown();
             document.getElementById('itemModal').style.display = 'block';
+        }
+
+        function showAddCategoryModal() {
+            editingCategory = null;
+            document.getElementById('categoryModalTitle').textContent = 'Add New Category';
+            document.getElementById('categoryForm').reset();
+            document.getElementById('categoryModal').style.display = 'block';
         }
 
         function editItem(id) {
@@ -836,12 +943,20 @@
             if (item) {
                 editingId = id;
                 document.getElementById('modalTitle').textContent = 'Edit Item';
+                populateCategoryDropdown();
                 document.getElementById('itemCategory').value = item.category;
                 document.getElementById('itemName').value = item.name;
                 document.getElementById('itemDescription').value = item.description || '';
                 document.getElementById('itemPrice').value = item.price;
                 document.getElementById('itemModal').style.display = 'block';
             }
+        }
+
+        function editCategory(category) {
+            editingCategory = category;
+            document.getElementById('categoryModalTitle').textContent = 'Edit Category';
+            document.getElementById('categoryName').value = category;
+            document.getElementById('categoryModal').style.display = 'block';
         }
 
         function deleteItem(id) {
@@ -852,9 +967,27 @@
             }
         }
 
+        function deleteCategory(category) {
+            if (confirm(`Are you sure you want to delete the "${category}" category? All items in this category will also be deleted.`)) {
+                // Remove category from categories array
+                categories = categories.filter(cat => cat !== category);
+                
+                // Remove all items in this category
+                menuItems = menuItems.filter(item => item.category !== category);
+                
+                renderAdminItems();
+                renderMenu();
+            }
+        }
+
         function closeModal() {
             document.getElementById('itemModal').style.display = 'none';
             editingId = null;
+        }
+
+        function closeCategoryModal() {
+            document.getElementById('categoryModal').style.display = 'none';
+            editingCategory = null;
         }
 
         function saveItem(e) {
@@ -881,6 +1014,37 @@
             return false;
         }
 
+        function saveCategory(e) {
+            e.preventDefault();
+            
+            const categoryName = document.getElementById('categoryName').value;
+            
+            if (editingCategory) {
+                // Update category name in categories array
+                const index = categories.findIndex(cat => cat === editingCategory);
+                if (index !== -1) {
+                    categories[index] = categoryName;
+                }
+                
+                // Update category name in all items
+                menuItems.forEach(item => {
+                    if (item.category === editingCategory) {
+                        item.category = categoryName;
+                    }
+                });
+            } else {
+                // Add new category
+                if (!categories.includes(categoryName)) {
+                    categories.push(categoryName);
+                }
+            }
+
+            renderAdminItems();
+            renderMenu();
+            closeCategoryModal();
+            return false;
+        }
+
         window.onclick = function(event) {
             if (event.target.classList.contains('modal')) {
                 event.target.style.display = 'none';
@@ -891,11 +1055,14 @@
         document.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 closeModal();
+                closeCategoryModal();
                 document.getElementById('loginModal').style.display = 'none';
             }
         });
 
+        // Initialize the page
         renderMenu();
+        populateCategoryDropdown();
     </script>
 </body>
 </html>
